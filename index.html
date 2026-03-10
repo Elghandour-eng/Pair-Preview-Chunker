@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Chunker Preview</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Initialize PDF.js worker path immediately
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="settings-panel">
+            <h2>Chunk Settings</h2>
+            
+            <div class="mode-section">
+                <div class="mode-header">
+                    <span class="icon">⚙️</span>
+                    <div>
+                        <h3>General</h3>
+                        <p>General text chunking mode, the chunks retrieved and recalled are the same.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label for="delimiter">
+                        Delimiter
+                        <span class="tooltip" title="Character(s) used to split text">ℹ️</span>
+                    </label>
+                    <input type="text" id="delimiter" value="\n\n" placeholder="Enter delimiter">
+                </div>
+
+                <div class="setting-group">
+                    <label for="chunkSize">
+                        Maximum chunk length
+                    </label>
+                    <div class="input-with-unit">
+                        <input type="number" id="chunkSize" value="1024" min="50" max="5000">
+                        <span class="unit">characters</span>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label for="chunkOverlap">
+                        Chunk overlap
+                        <span class="tooltip" title="Number of characters to overlap between chunks">ℹ️</span>
+                    </label>
+                    <div class="input-with-unit">
+                        <input type="number" id="chunkOverlap" value="50" min="0" max="500">
+                        <span class="unit">characters</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preprocessing-section">
+                <h4>Text Pre-processing Rules</h4>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="replaceSpaces" checked>
+                    Replace consecutive spaces, newlines and tabs
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="deleteUrls">
+                    Delete all URLs and email addresses
+                </label>
+            </div>
+
+            <div class="input-section">
+                <div class="input-header">
+                    <label for="inputText">Input Text</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="fileInput" accept=".txt,.md,.json,.csv,.log,.pdf" hidden>
+                        <button type="button" id="uploadBtn" class="btn-upload">📁 Upload File</button>
+                        <span id="fileName" class="file-name"></span>
+                    </div>
+                </div>
+                <textarea id="inputText" rows="8" placeholder="Paste your text here or upload a file to preview chunks...">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+
+Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+
+Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="previewBtn" class="btn-primary">🔍 Preview Chunk</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h3>PREVIEW</h3>
+                <div class="chunk-count">
+                    <span id="estimatedChunks">0</span> ESTIMATED CHUNKS
+                </div>
+            </div>
+            
+            <div id="previewContent" class="preview-content">
+                <div class="empty-state">
+                    <span class="search-icon">🔍</span>
+                    <p>Click "Preview Chunk" to see results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chunker.js"></script>
+</body>
+</html>
